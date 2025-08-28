@@ -1,0 +1,57 @@
+/* Floating placeholder effect */
+.login-box input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.login-box input:focus::placeholder {
+  transform: translateY(-8px);
+  opacity: 0.5;
+}
+
+/* Glowing focus for inputs */
+.login-box input:focus {
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 10px rgba(59,130,246,0.7);
+  transform: scale(1.02);
+}
+
+/* Button hover glow */
+.login-box input[type="submit"]:hover {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  box-shadow: 0 0 15px rgba(3,218,197,0.7);
+  transform: scale(1.07);
+}
+
+/* Pulse animation for submit button */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 10px rgba(3,218,197,0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(3,218,197,0.7);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(3,218,197,0.4);
+  }
+}
+
+.login-box input[type="submit"] {
+  animation: pulse 2s infinite;
+}
+
+/* Fade-in animation for form elements */
+.login-box input, .login-box a, .login-box p {
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+.login-box input:nth-child(1) { animation-delay: 0.2s; }
+.login-box input:nth-child(2) { animation-delay: 0.4s; }
+.login-box input[type="submit"] { animation-delay: 0.6s; }
+.login-box a, .login-box p { animation-delay: 0.8s; }
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
